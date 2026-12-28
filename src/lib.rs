@@ -100,9 +100,17 @@ impl Report {
     /// Returns `1` for known blockers, `2` for inconclusive checks, or `0`
     /// when the completed checks found no blocker.
     pub fn exit_code(&self) -> u8 {
-        if self.diagnostics.iter().any(|d| d.severity == Severity::Error) {
+        if self
+            .diagnostics
+            .iter()
+            .any(|d| d.severity == Severity::Error)
+        {
             1
-        } else if self.diagnostics.iter().any(|d| d.severity == Severity::Inconclusive) {
+        } else if self
+            .diagnostics
+            .iter()
+            .any(|d| d.severity == Severity::Inconclusive)
+        {
             2
         } else {
             0
@@ -135,7 +143,10 @@ impl Report {
 ///
 /// Run against Cargo projects and configuration you trust.
 pub fn check(options: &Options) -> Report {
-    let mut report = Report { schema_version: 1, diagnostics: Vec::new() };
+    let mut report = Report {
+        schema_version: 1,
+        diagnostics: Vec::new(),
+    };
     let project = match Project::load(options) {
         Ok(project) => project,
         Err(finding) => {
